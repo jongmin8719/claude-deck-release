@@ -12,10 +12,10 @@ Claude Code를 더 안전하고 꼼꼼하게 쓰기 위한 설정 묶음입니�
 
 ## 📖 사용 설명서
 
-처음 쓰는 사람을 위한 안내입니다. 링크를 누른 뒤 오른쪽 위의 내려받기 아이콘(Download raw file)으로 받아 브라우저로 여세요. 인터넷 없이도 열립니다.
+처음 쓰는 사람을 위한 안내입니다. 누르면 HTML 파일을 받습니다. 받은 파일을 더블클릭하면 브라우저에서 열리고, 인터넷 없이도 읽을 수 있습니다.
 
-- [Claude Deck 사용설명서](https://github.com/jongmin8719/claude-deck-release/blob/main/docs/claude-deck-guide.html) — 설치, 매일 쓰는 법, 단축키, 문제 해결
-- [하네스 키트 소개서](https://github.com/jongmin8719/claude-deck-release/blob/main/docs/harness-kit-guide.html) — 설치하면 달라지는 것, 설치, wf 쓰는 법, 업데이트와 되돌리기
+- [Claude Deck 사용설명서 다운로드](https://github.com/jongmin8719/claude-deck-release/releases/download/guides/claude-deck-guide.html) — 설치, 매일 쓰는 법, 단축키, 문제 해결
+- [하네스 키트 소개서 다운로드](https://github.com/jongmin8719/claude-deck-release/releases/download/guides/harness-kit-guide.html) — 설치하면 달라지는 것, 설치, wf 쓰는 법, 업데이트와 되돌리기
 
 ## Claude Deck 설치·실행
 
