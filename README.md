@@ -6,7 +6,7 @@ Claude Deck 실행 파일 배포 전용 저장소입니다. 최신 버전은 [Re
 
 최신 릴리스 페이지 맨 위의 «설치본 받기»를 누르면 바로 내려받습니다.
 
-## ⬇ [하네스 키트 받기](https://github.com/jongmin8719/claude-deck-release/releases/download/kit-v1.1.0/claude-harness-kit-1.1.0.zip)
+## ⬇ [하네스 키트 받기](https://github.com/jongmin8719/claude-deck-release/releases/download/kit-v1.2.0/claude-harness-kit-1.2.0.zip)
 
 Claude Code를 더 안전하고 꼼꼼하게 쓰기 위한 설정 묶음입니다(Windows·macOS). Claude Deck과 별개라 따로 받아 설치하며, 자동 업데이트는 없습니다. 압축을 풀고 안의 `시작하기.md`를 따라 하세요.
 
