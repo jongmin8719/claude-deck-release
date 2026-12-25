@@ -4,7 +4,7 @@ Claude Deck 실행 파일 배포 전용 저장소입니다. 최신 버전은 [Re
 
 ## ⬇ [Claude Deck 최신 버전 받기](https://github.com/jongmin8719/claude-deck-release/releases/latest)
 
-최신 릴리스 페이지 맨 위의 «설치본 받기»를 누르면 바로 내려받습니다.
+최신 릴리스 페이지 맨 위의 «(설치파일) 다운로드»를 누르면 바로 내려받습니다.
 
 ## ⬇ [하네스 키트 받기](https://github.com/jongmin8719/claude-deck-release/releases/download/kit-v1.2.0/claude-harness-kit-1.2.0.zip)
 
