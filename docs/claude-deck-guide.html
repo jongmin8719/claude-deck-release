@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Deck 사용설명서</title>
+<style>
+:root {
+  --ink: #17313a;
+  --sub: #4b636b;
+  --line: #cbd9dc;
+  --mist: #eaf2f3;
+  --deep: #0f4c5c;
+  --sign: #ffcb3d;
+  --r: 10px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background: #fff;
+  font: 17px/1.75 Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, p, ul, ol, dl, dd, pre, figure { margin: 0; }
+h1 { text-wrap: balance; font-size: clamp(32px, 5.6vw, 52px); line-height: 1.25; letter-spacing: -.035em; font-weight: 800; }
+h2 { font-size: clamp(25px, 3.6vw, 33px); line-height: 1.35; letter-spacing: -.025em; font-weight: 800; }
+h3 { font-size: 19px; line-height: 1.5; font-weight: 700; }
+a { color: var(--deep); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+code { font-family: Consolas, Menlo, "Malgun Gothic", monospace; font-size: .92em; background: var(--mist); padding: 2px 6px; border-radius: 4px; }
+section { padding: 72px 0 0; }
+h2 + p { margin-top: 10px; color: var(--sub); max-width: 40em; }
+
+/* 첫 화면 */
+.top { background: var(--deep); color: #fff; padding: 64px 0 72px; }
+.top p.lead { margin-top: 18px; max-width: 42em; font-size: 19px; color: #dcebee; }
+.ask { margin-top: 44px; font-weight: 700; }
+
+/* 달라지는 점 */
+.rows { margin-top: 28px; border-top: 2px solid var(--ink); }
+.rows > div { display: grid; grid-template-columns: 210px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rows dt { font-weight: 700; }
+
+/* 설치 순서 */
+.steps { list-style: none; padding: 0; margin-top: 32px; counter-reset: s; }
+.steps > li { counter-increment: s; position: relative; padding: 0 0 34px 64px; }
+.steps > li::before {
+  content: counter(s); position: absolute; left: 0; top: -4px; width: 40px; height: 40px;
+  display: grid; place-items: center; background: var(--sign); border-radius: 50%; font-weight: 800; font-size: 18px;
+}
+.steps > li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 44px; bottom: 12px; width: 2px; background: var(--line); }
+.steps p, .steps ul { margin-top: 6px; }
+ul.plain { padding-left: 1.2em; }
+ul.plain li + li { margin-top: 6px; }
+
+.copy { margin-top: 14px; background: var(--mist); border-radius: var(--r); padding: 16px 18px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.copy pre { white-space: pre-wrap; font: 16px/1.7 Consolas, Menlo, "Malgun Gothic", monospace; min-width: 0; }
+.copy button { flex: none; min-width: 72px; min-height: 44px; border: 0; border-radius: 8px; background: var(--deep); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.copy button:hover { background: var(--ink); }
+
+/* wf 흐름 */
+.flow { list-style: none; padding: 0; margin: 24px 0 8px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.flow li { background: var(--mist); padding: 14px 8px 14px 26px; font-weight: 700; text-align: center; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
+.flow li:first-child { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding-left: 12px; }
+h3.gap { margin-top: 48px; }
+h3.gap + p { margin-top: 6px; }
+
+.tbl { overflow-x: auto; margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { font-size: 15px; color: var(--sub); border-bottom: 2px solid var(--ink); padding: 8px 16px 8px 0; }
+td { border-bottom: 1px solid var(--line); padding: 14px 16px 14px 0; vertical-align: top; }
+td:first-child { font-weight: 700; }
+td:first-child code { white-space: nowrap; }
+td code { font-weight: 400; }
+
+.note { margin-top: 24px; border-left: 6px solid var(--sign); padding: 4px 0 4px 18px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; }
+.two ul { margin-top: 10px; }
+footer { margin-top: 80px; background: var(--mist); padding: 28px 0 36px; color: var(--sub); font-size: 15px; }
+
+@media (max-width: 680px) {
+  body { font-size: 16px; }
+  .top { padding: 44px 0 52px; }
+  .two { grid-template-columns: 1fr; }
+  .two { gap: 28px; }
+  .rows > div { grid-template-columns: 1fr; gap: 2px; }
+  .steps > li { padding-left: 54px; }
+  .copy { flex-direction: column; }
+  .flow { grid-template-columns: 1fr; }
+  .flow li, .flow li:first-child { clip-path: none; padding: 10px; border-radius: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .copy button { display: none; } section { padding-top: 36px; } .top, .steps > li::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+
+/* 덱 화면 그림 */
+.deck { margin-top: 14px; display: grid; grid-template-columns: 58px 1fr; background: #16191e; color: #e6e8ec; border-radius: var(--r); overflow: hidden; font-size: 14px; line-height: 1.5; }
+.deck .n, .legend li::before { display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--sign); color: var(--ink); font-style: normal; font-weight: 800; font-size: 14px; }
+.deck .dim { color: #a9b0bd; }
+.deck > div { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 0 solid #343a44; }
+.d-top { grid-column: 1 / -1; justify-content: space-between; border-bottom-width: 1px !important; color: #a9b0bd; }
+.d-ico { display: flex; gap: 8px; align-items: center; }
+.d-ico .p { width: 18px; height: 14px; border: 2px solid #a9b0bd; border-radius: 3px; }
+.d-ico .l { border-left-width: 7px; } .d-ico .r { border-right-width: 7px; } .d-ico .t { border-top-width: 6px; }
+.d-srv { grid-column: 1 / -1; border-bottom-width: 1px !important; }
+.d-strip { border-top-width: 1px !important; flex-wrap: wrap; }
+.d-strip b { width: 46px; height: 30px; border-radius: 4px; background: #3a4350; }
+.deck .d-rail { grid-row: 3 / 8; flex-direction: column; padding: 12px 6px; border-right-width: 1px; }
+.d-rail span { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; background: #262b33; font-weight: 700; }
+.d-rail .on { background: #3f6f7d; }
+.d-tool { flex-wrap: wrap; }
+.deck .btn { display: inline-flex; gap: 6px; align-items: center; background: #262b33; padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+.deck .pri { background: #3f6f7d; }
+.d-tool .gap { flex: 1; }
+.d-tabs { border-width: 1px 0 !important; }
+.d-tabs span { padding: 2px 10px; color: #a9b0bd; white-space: nowrap; }
+.d-tabs .on { color: #fff; box-shadow: 0 2px 0 var(--sign); }
+.deck .d-body { display: block; min-height: 130px; padding: 18px 16px; font-family: Consolas, Menlo, "Malgun Gothic", monospace; }
+.d-log { border-top-width: 1px !important; }
+.legend { list-style: none; counter-reset: l; padding: 0; margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+.legend li { counter-increment: l; position: relative; padding-left: 36px; color: #dcebee; }
+.legend li::before { content: counter(l); position: absolute; left: 0; top: 3px; }
+.legend b { color: #fff; margin-right: 6px; }
+
+kbd { font: 600 .88em/1 Consolas, Menlo, "Malgun Gothic", monospace; display: inline-block; padding: 5px 8px; border: 1px solid #9fb4b9; border-bottom-width: 3px; border-radius: 5px; background: #fff; }
+.list { margin-top: 12px; }
+.flow.f4 { grid-template-columns: repeat(4, 1fr); }
+.split { margin-top: 20px; display: grid; grid-template-columns: 1.2fr 40px .6fr .6fr; gap: 6px; align-items: stretch; font-size: 15px; font-weight: 700; }
+.pane { position: relative; min-height: 130px; background: var(--mist); border-radius: 8px; padding: 14px; }
+.pane em { position: absolute; right: 8px; top: 8px; bottom: 8px; width: 46%; display: grid; place-items: center; font-style: normal; border: 2px dashed var(--deep); border-radius: 6px; background: #fff; }
+.arrow { display: grid; place-items: center; font-size: 24px; }
+@media (max-width: 680px) {
+  .legend { grid-template-columns: 1fr; }
+  .flow.f4 { grid-template-columns: 1fr; }
+  .d-tool .gap { display: none; }
+  .split { grid-template-columns: 1fr 1fr; }
+  .split .one { grid-column: 1 / -1; } .arrow { grid-column: 1 / -1; rotate: 90deg; }
+}
+@media print { .deck, .deck *, .legend li::before, .pane, .flow li { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>여러 Claude를 한 창에서 쓰는 프로그램, Claude Deck</h1>
+    <p class="lead">Claude Code는 원래 검은 터미널 창에서 하나씩 엽니다. 덱을 쓰면 여러 개를 탭으로 띄우고, Claude가 고친 파일과 개발 서버까지 같은 자리에서 볼 수 있습니다.</p>
+
+    <p class="ask">덱을 열면 보이는 화면</p>
+    <div class="deck" role="img" aria-label="덱 화면 그림. 맨 위에 상태 줄과 별도 창 아이콘, 그 아래 서버 줄, 왼쪽에 프로젝트 레일, 그 오른쪽에 도구 막대, 탭, Claude 화면, 미리보기 띠, 서버 로그가 차례로 있습니다.">
+      <div class="d-top"><span>Opus · my-site · main</span><span class="d-ico"><i class="n">6</i><b class="p l"></b><b class="p r"></b><b class="p t"></b></span></div>
+      <div class="d-srv"><i class="n">2</i><span class="dim">서버</span><span class="btn">● dev</span><span class="btn">↗</span></div>
+      <div class="d-rail"><i class="n">1</i><span>+</span><span class="on">MY</span><span>SH</span></div>
+      <div class="d-tool"><span class="btn">프로젝트: my-site ▾</span><span class="gap"></span><span class="btn pri"><i class="n">3</i>+ 세션</span><span class="btn"><i class="n">8</i>업데이트 확인</span><span class="btn">설정</span></div>
+      <div class="d-tabs"><i class="n">4</i><span class="on">로그인 화면</span><span>관리자 화면</span><span>+</span></div>
+      <div class="d-body"><p>&gt; 로그인 버튼을 파란색으로 바꿔줘</p><p class="dim">Claude가 여기서 답하고 일합니다</p></div>
+      <div class="d-strip"><i class="n">7</i><span>미리보기 3개</span><b></b><b></b><b></b><span class="dim">접기</span></div>
+      <div class="d-log"><i class="n">5</i><span>서버 로그</span><span class="dim">이벤트</span></div>
+    </div>
+    <ol class="legend">
+      <li><b>프로젝트 레일</b> 열어 둔 폴더들입니다. 눌러서 오갑니다.</li>
+      <li><b>서버 줄</b> 만들고 있는 화면을 켜고 끕니다. 서버가 없는 프로젝트에서는 보이지 않습니다.</li>
+      <li><b>+ 세션</b> 새 Claude를 엽니다.</li>
+      <li><b>탭</b> Claude 하나, 파일 하나가 각각 탭으로 열립니다. 옆의 '+'로 Claude나 터미널을 더 엽니다.</li>
+      <li><b>서버 로그</b> 서버가 남기는 글이 쌓입니다.</li>
+      <li><b>별도 창 아이콘</b> 세션 목록, 고친 파일, 파일 트리를 따로 띄웁니다.</li>
+      <li><b>미리보기 띠</b> Claude가 만든 그림과 웹 화면이 작게 나옵니다.</li>
+      <li><b>업데이트 확인</b> 새 버전이 나오면 불이 들어옵니다.</li>
+    </ol>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>덱으로 할 수 있는 것</h2>
+  <p>Claude와 대화하는 방법은 그대로입니다. 그 주변에서 보고 누를 것이 늘어납니다.</p>
+  <dl class="rows">
+    <div><dt>동시에 여러 일</dt><dd>탭마다 다른 Claude가 일합니다. 다른 탭을 보는 동안에도 멈추지 않습니다.</dd></div>
+    <div><dt>고친 곳 확인</dt><dd>Claude가 만들고 고친 파일이 목록으로 쌓이고, 누르면 바뀐 줄을 보여 줍니다.</dd></div>
+    <div><dt>만든 화면 바로 보기</dt><dd>Claude가 만든 그림과 HTML 화면을 브라우저를 열지 않고 덱 안에서 봅니다.</dd></div>
+    <div><dt>버튼으로 서버 켜기</dt><dd>명령어를 외우지 않아도 개발 서버를 켜고 브라우저로 엽니다.</dd></div>
+    <div><dt>끝나면 알림</dt><dd>다른 프로그램을 쓰는 동안 Claude가 일을 마치거나, 나눠 맡긴 작업에 답이 필요하면 Windows 알림으로 알려 줍니다.</dd></div>
+    <div><dt>큰 작업 나누기</dt><dd>Claude 하나가 팀장이 되어 다른 Claude들에게 일을 맡기고 결과를 모읍니다.</dd></div>
+    <div><dt>버튼으로 업데이트</dt><dd>새 버전이 나오면 알려 주고, 버튼을 누르면 받아서 설치합니다.</dd></div>
+  </dl>
+</section>
+
+<section id="updates">
+  <h2>업데이트 내역</h2>
+  <p>예전 설명서(0.1.0) 뒤로 달라진 것입니다. 쓰는 법은 아래 '매일 쓰는 법'에 있습니다.</p>
+
+  <h3 class="gap">0.2.15 (2026년 12월 25일)</h3>
+  <dl class="rows" style="margin-top:14px">
+    <div><dt>맥용 추가</dt><dd>Apple Silicon(M1 이후) 맥에서 쓸 수 있는 앱을 함께 올렸습니다.</dd></div>
+    <div><dt>폴더 잠김 해결</dt><dd>덱이 켜져 있는 동안 앱을 만든 결과 폴더(<code>win-unpacked</code>)가 지워지지 않던 문제를 고쳤습니다.</dd></div>
+  </dl>
+
+  <h3 class="gap">0.2.14 (2026년 12월 24일)</h3>
+  <dl class="rows" style="margin-top:14px">
+    <div><dt>미리보기 띠</dt><dd>Claude가 만들거나 고친 그림과 HTML이 입력하는 곳 아래에 작게 나옵니다. 누르면 크게 열리고, 마우스 휠로 옆으로 넘깁니다.</dd></div>
+    <div><dt>붙인 그림 다시 보기</dt><dd>보낸 그림을 대화의 <code>[Image #1]</code>에서 다시 봅니다.</dd></div>
+    <div><dt>대화 속 파일 열기</dt><dd>대화에 나온 파일 위치를 <kbd>Ctrl</kbd>을 누른 채 클릭하면 열립니다.</dd></div>
+  </dl>
+
+  <h3 class="gap">0.2.1 ~ 0.2.12 (2026년 12월 21일 ~ 22일)</h3>
+  <dl class="rows" style="margin-top:14px">
+    <div><dt>버튼으로 업데이트</dt><dd>새 버전을 알려 주고 버튼으로 설치합니다. 업데이트하려고 재시작해도 일하던 Claude는 이어집니다.</dd></div>
+    <div><dt>창 닫기 선택</dt><dd>✕를 누르면 트레이로 숨길지 종료할지 고릅니다.</dd></div>
+    <div><dt>대화 이어 가기</dt><dd>덱을 다시 켜면 열어 둔 탭과 대화가 돌아옵니다.</dd></div>
+    <div><dt>작업 완료 알림</dt><dd>다른 프로그램을 쓰는 동안 Claude가 일을 마치면 알려 줍니다.</dd></div>
+    <div><dt>탭 이름 자동</dt><dd>첫 부탁에 맞는 이름이 탭에 붙습니다.</dd></div>
+    <div><dt>저장 확인</dt><dd>고치던 파일을 저장하지 않고 덱을 끄려 하면 묻습니다.</dd></div>
+    <div><dt>버튼 자리</dt><dd>서버 버튼은 위쪽 '서버' 줄로 옮겼습니다. '+ 셸' 버튼은 없어졌고, 터미널은 탭 옆 '+'에서 엽니다.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>처음 시작하기</h2>
+  <p>파일을 하나 받아 실행하면 됩니다.</p>
+  <ol class="steps">
+    <li>
+      <h3>Claude Code가 되는지 확인합니다</h3>
+      <p>덱은 PC에 있는 Claude Code를 불러 씁니다. 터미널에 <code>claude</code>를 입력했을 때 열리고 로그인되어 있으면 준비가 끝난 것입니다. 없다면 <a href="https://code.claude.com/docs">Claude Code 안내</a>를 보고 먼저 설치하세요.</p>
+    </li>
+    <li>
+      <h3>덱을 받아 실행합니다</h3>
+      <p><a href="https://github.com/jongmin8719/claude-deck-release/releases/latest">덱 다운로드 페이지</a>에서 하나를 골라 받고, 압축을 푼 뒤 안의 파일을 더블클릭합니다. 파일 이름의 숫자는 버전입니다.</p>
+      <ul class="plain">
+        <li><b>설치파일(권장)</b>: <code>ClaudeDeck-0.2.15-setup.zip</code>. 시작 메뉴와 바탕화면에 아이콘이 생깁니다.</li>
+        <li><b>휴대용</b>: <code>ClaudeDeck-0.2.15-portable.zip</code>. 설치 없이 바로 열립니다. 창이 뜨기까지 몇 초 걸립니다.</li>
+        <li><b>맥(Apple Silicon)</b>: <code>ClaudeDeck-0.2.15-mac-arm64.zip</code>. 압축을 풀어 '응용 프로그램' 폴더로 옮기고, 터미널에서 <code>xattr -dr com.apple.quarantine /Applications/ClaudeDeck.app</code>을 한 번 실행한 뒤 엽니다.</li>
+      </ul>
+      <p>'Windows의 PC 보호' 창이 나오면 믿을 수 있는 사람에게 받은 파일인지 확인한 뒤 '추가 정보', '실행'을 차례로 누릅니다. 서명이 없는 프로그램이라 나오는 안내입니다.</p>
+    </li>
+    <li>
+      <h3>작업할 폴더를 끌어다 놓습니다</h3>
+      <p>빈 화면에 폴더를 놓으면 그 폴더가 프로젝트로 열리고 Claude도 하나 켜집니다. 왼쪽 위 '+'로 폴더를 골랐다면 '+ 세션'을 눌러 Claude를 켭니다.</p>
+    </li>
+    <li>
+      <h3>폴더를 믿는지 물으면 답합니다</h3>
+      <p>처음 여는 폴더에서는 Claude가 신뢰하는지 묻습니다. 내가 아는 폴더일 때만 '예'를 고르세요.</p>
+    </li>
+    <li>
+      <h3>부탁을 적고 Enter를 누릅니다</h3>
+      <div class="copy"><pre>이 폴더에 어떤 파일이 있는지 쉬운 말로 설명해줘. 아직 아무것도 바꾸지 마.</pre><button type="button">복사</button></div>
+    </li>
+  </ol>
+</section>
+
+<section style="padding-top:40px">
+  <h2>매일 쓰는 법</h2>
+  <p>자주 하는 일만 모았습니다.</p>
+
+  <h3 class="gap">Claude에게 보여 주기</h3>
+  <ul class="plain list">
+    <li><b>화면 캡처</b>: 캡처한 뒤 Claude 탭에서 <kbd>Ctrl</kbd>+<kbd>V</kbd>를 누르면 그림이 붙습니다. 보낸 뒤에는 대화의 <code>[Image #1]</code>에 마우스를 올려 다시 볼 수 있고, <kbd>Ctrl</kbd>을 누른 채 클릭하면 크게 열립니다.</li>
+    <li><b>파일이나 폴더</b>: 탐색기에서 Claude 탭으로 끌어다 놓으면 위치가 입력됩니다.</li>
+    <li><b>여러 줄로 쓰기</b>: <kbd>Shift</kbd>+<kbd>Enter</kbd>로 줄을 바꿉니다.</li>
+  </ul>
+
+  <h3 class="gap">고친 파일 확인하고 직접 고치기</h3>
+  <p>오른쪽 위 별도 창 아이콘 3개 중 가운데를 누르면 '작업파일 내역'과 '에이전트 현황'이 열립니다.</p>
+  <ul class="plain list">
+    <li>파일을 한 번 누르면 바뀐 부분이 탭으로 열립니다. '세션 변경분'은 이 Claude가 바꾼 것, 'git 기준'은 마지막 커밋 뒤로 바뀐 전부입니다.</li>
+    <li>그 탭에서 '편집'을 누르면 직접 고칠 수 있고, <kbd>Ctrl</kbd>+<kbd>S</kbd>로 저장합니다.</li>
+    <li><code>.md</code> 문서는 '미리보기'를 누르면 읽기 좋은 모양으로 보입니다.</li>
+  </ul>
+
+  <h3 class="gap">Claude가 만든 그림과 화면 보기</h3>
+  <p>Claude가 그림이나 HTML 파일을 만들거나 고치면 입력하는 곳 바로 아래에 '미리보기' 띠가 생깁니다.</p>
+  <ul class="plain list">
+    <li>작은 그림을 누르면 탭에서 크게 열립니다. '창에 맞춤'과 '실제 크기'로 바꿔 볼 수 있습니다.</li>
+    <li>그림이 많으면 띠 위에서 마우스 휠을 굴려 옆으로 넘깁니다.</li>
+    <li>자리를 많이 차지하면 '접기'를 누르세요. 다음에 켤 때도 접혀 있습니다.</li>
+    <li>HTML은 인터넷 연결을 막고 찍은 그림이라 브라우저에서 볼 때와 다를 수 있습니다.</li>
+  </ul>
+
+  <h3 class="gap">대화에 나온 파일 바로 열기</h3>
+  <p>대화에 나온 파일 위치에 마우스를 올려 밑줄이 생기면, <kbd>Ctrl</kbd>을 누른 채 클릭해 엽니다. 그림과 HTML은 크게 보이고, 문서와 코드는 탭으로 열립니다. 실행 파일이나 PDF처럼 덱이 보여 줄 수 없는 파일은 탐색기에서 위치를 보여 줍니다.</p>
+
+  <h3 class="gap">개발 서버 켜기</h3>
+  <p>프로젝트에 서버 명령이 있으면 위쪽 '서버' 줄에 버튼이 저절로 생깁니다. 누르면 켜지고, 다시 누르면 꺼집니다. 켜진 뒤 <b>↗</b>를 누르면 브라우저로 열립니다.</p>
+
+  <h3 class="gap">두 화면 나란히 보기</h3>
+  <p>탭을 끌어 화면 가장자리에 놓으면 그쪽에 칸이 생깁니다. 경계선을 끌면 크기가 바뀝니다. 미리보기가 빨갛게 보이는 곳에는 놓을 수 없습니다.</p>
+  <div class="split" role="img" aria-label="탭을 오른쪽 가장자리로 끌면 화면이 두 칸으로 나뉩니다.">
+    <div class="pane one"><span>로그인 화면</span><em>관리자 화면</em></div>
+    <div class="arrow">→</div>
+    <div class="pane"><span>로그인 화면</span></div>
+    <div class="pane"><span>관리자 화면</span></div>
+  </div>
+
+  <h3 class="gap">이름 붙이기</h3>
+  <p>첫 부탁을 보내면 그 내용에 맞는 이름이 탭에 저절로 붙습니다. 직접 정하고 싶으면 Claude에게 아래처럼 입력하세요.</p>
+  <div class="copy"><pre>/rename 로그인 화면</pre><button type="button">복사</button></div>
+
+  <h3 class="gap">창 닫기와 완전히 끄기</h3>
+  <p>창의 ✕를 누르면 어떻게 할지 묻습니다.</p>
+  <ul class="plain list">
+    <li><b>트레이로 숨기기</b>: 창만 사라지고 Claude와 서버는 계속 일합니다. 화면 오른쪽 아래 시계 옆의 덱 아이콘을 누르면 다시 나옵니다.</li>
+    <li><b>종료</b>: 덱과 그 안의 Claude, 서버가 모두 꺼집니다.</li>
+  </ul>
+  <p style="margin-top:10px">'앞으로 이 동작으로 고정'을 체크하면 다음부터 묻지 않습니다. '설정'에서 되돌릴 수 있습니다.</p>
+
+  <h3 class="gap">새 버전으로 바꾸기</h3>
+  <p>새 버전이 나오면 오른쪽 위 '업데이트 확인' 버튼에 불이 들어오고 Windows 알림이 뜹니다. 내가 누르기 전에는 내려받지 않습니다.</p>
+  <ul class="plain list">
+    <li>버튼이나 알림의 '업데이트'를 누르면 내려받습니다. 받는 동안에도 계속 일할 수 있습니다.</li>
+    <li>버튼이 '재시작해 설치'로 바뀌면 누르고 '지금 재시작'을 고릅니다. 일하던 Claude는 이어지지만 개발 서버는 꺼지므로 다시 켜세요.</li>
+    <li>그냥 두면 다음에 덱을 끌 때 설치됩니다.</li>
+  </ul>
+  <p class="note">0.1.0 버전에는 이 기능이 없습니다. <a href="https://github.com/jongmin8719/claude-deck-release/releases/latest">덱 다운로드 페이지</a>에서 새 버전을 한 번 직접 받아 바꾸면, 그다음부터 덱이 알려 줍니다.</p>
+
+  <h3 class="gap">외워 두면 편한 단축키</h3>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">하고 싶은 것</th><th scope="col">누를 키</th></tr></thead>
+    <tbody>
+      <tr><td>새 Claude 열기</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td></tr>
+      <tr><td>지금 탭 닫기</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td></tr>
+      <tr><td>다음 탭, 이전 탭</td><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td></tr>
+      <tr><td>다음 프로젝트, 이전 프로젝트</td><td><kbd>Ctrl</kbd>+<kbd>PageDown</kbd>, <kbd>Ctrl</kbd>+<kbd>PageUp</kbd></td></tr>
+      <tr><td>글자 크게, 작게</td><td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd></td></tr>
+      <tr><td>글자 크기 되돌리기</td><td><kbd>Ctrl</kbd>+<kbd>0</kbd></td></tr>
+      <tr><td>글자 복사</td><td>드래그로 고른 뒤 <kbd>Ctrl</kbd>+<kbd>C</kbd></td></tr>
+      <tr><td>화면의 인터넷 주소나 파일 열기</td><td><kbd>Ctrl</kbd>을 누른 채 클릭</td></tr>
+      <tr><td>미리보기 띠로 가기</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>. 좌우 방향키로 고르고 <kbd>Enter</kbd>로 열고 <kbd>Esc</kbd>로 돌아옵니다.</td></tr>
+      <tr><td>덱 완전히 끄기</td><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">아무것도 고르지 않고 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 누르면 복사가 아니라 Claude가 하던 일을 멈추라는 신호가 됩니다.</p>
+</section>
+
+<section>
+  <h2>큰 작업을 여러 Claude에게 나눠 맡기기</h2>
+  <p>팀장 역할의 Claude를 '리더', 일을 맡은 Claude를 '워커'라고 부릅니다. 서로 상관없이 할 수 있는 일이 여러 개일 때 좋고, 간단한 수정은 그냥 한 탭에서 부탁하는 편이 빠릅니다.</p>
+  <ol class="flow f4"><li>리더 열기</li><li>부탁하기</li><li>워커가 작업</li><li>결과 모으기</li></ol>
+  <ol class="steps" style="margin-top:28px">
+    <li>
+      <h3>리더를 엽니다</h3>
+      <p>오른쪽 위 별도 창 아이콘 중 첫 번째를 누르고, '오케스트레이션'에서 '리더 세션 시작'을 누릅니다.</p>
+    </li>
+    <li>
+      <h3>리더에게 부탁합니다</h3>
+      <div class="copy"><pre>deck-leader 스킬로 이 작업을 나눠서 워커에게 맡겨줘. 시작하기 전에 어떻게 나눌지 먼저 보여줘.
+작업: 회원가입, 로그인, 비밀번호 찾기 화면의 안내 문구를 쉬운 말로 바꾸기</pre><button type="button">복사</button></div>
+      <p>'작업:' 뒤는 내 일로 바꿔 적으세요.</p>
+    </li>
+    <li>
+      <h3>워커 탭을 살펴봅니다</h3>
+      <p>워커는 각자 새 탭에서 일합니다. 워커가 명령을 실행해도 되는지 물으면 그 탭에서 직접 답해야 합니다.</p>
+    </li>
+    <li>
+      <h3>끝나면 정리합니다</h3>
+      <p>리더가 결과를 모아 알려 줍니다. 확인한 뒤 '끝난 런 정리'를 누르면 끝난 탭과 기록이 목록에서 치워집니다. '런'은 이렇게 나눠 맡긴 작업 한 묶음입니다.</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>이런 표시가 보이면</h2>
+  <p>대부분 내가 볼 차례라는 뜻입니다. 물음표가 붙은 것은 덱이 짐작한 것이라 아닐 수도 있습니다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">표시</th><th scope="col">뜻과 할 일</th></tr></thead>
+    <tbody>
+      <tr><td>탭이나 프로젝트의 점</td><td>안 보던 Claude가 일을 마쳤거나 나를 부릅니다. 그 탭을 열면 사라집니다.</td></tr>
+      <tr><td>승인 대기?</td><td>워커가 허락을 기다리는 것 같습니다. 워커 탭을 열어 답합니다.</td></tr>
+      <tr><td>확인 대기?</td><td>워커가 아직 시작하지 못한 것 같습니다. 폴더 신뢰 질문이 떠 있는지 봅니다.</td></tr>
+      <tr><td>입력 대기?</td><td>워커가 30초 넘게 멈춰 있습니다. 워커 탭에서 이유를 확인합니다.</td></tr>
+      <tr><td>리더 답 대기</td><td>워커가 리더에게 질문했습니다. 보통 기다리면 풀립니다.</td></tr>
+      <tr><td>리더 멈춤?</td><td>리더가 읽을 소식을 두고 멈췄습니다. 눌러서 리더 탭으로 간 뒤 '워커 소식을 확인하고 계속해줘'라고 적습니다.</td></tr>
+      <tr><td>'업데이트 확인' 버튼의 불</td><td>새 버전이 나왔습니다. 편할 때 누르세요.</td></tr>
+      <tr><td>다시 시작</td><td>Claude가 비정상으로 꺼졌습니다. 누르면 그 자리에서 새로 열리지만 앞선 대화는 이어지지 않습니다.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="gap">뜻대로 안 될 때</h3>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">상황</th><th scope="col">확인할 것</th></tr></thead>
+    <tbody>
+      <tr><td>탭이 사라졌어요</td><td>다른 프로젝트를 보고 있을 수 있습니다. 왼쪽 레일에서 원래 프로젝트를 누르세요. 숨은 탭도 계속 일하고 있습니다.</td></tr>
+      <tr><td>새 버전을 켰는데 옛 화면이 나와요</td><td>덱은 한 번에 하나만 열립니다. 숨어 있는 덱이 있을 수 있으니 시계 옆 덱 아이콘을 오른쪽 클릭해 '종료'를 누르고 새 파일을 실행하세요.</td></tr>
+      <tr><td>서버 버튼이 없어요</td><td>프로젝트 폴더나 바로 아래 폴더에 <code>package.json</code>이 있고, 그 안에 <code>dev</code>나 <code>start</code> 같은 명령이 있어야 합니다.</td></tr>
+      <tr><td>미리보기 띠가 안 보여요</td><td>Claude가 만들거나 고친 그림과 HTML만 나옵니다. 읽기만 한 파일은 나오지 않고, 내가 붙인 그림은 대화의 <code>[Image #1]</code>에서 봅니다.</td></tr>
+      <tr><td>'편집기로 열기'가 안 눌려요</td><td>실행 파일처럼 위험할 수 있는 파일은 막아 둡니다. '탐색기에서 보기'를 쓰세요.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>쓰기 전에 알아 둘 것</h2>
+  <div class="two">
+    <div>
+      <h3>안심해도 되는 것</h3>
+      <ul class="plain">
+        <li>평소 쓰던 Claude Code 로그인과 설정을 그대로 씁니다.</li>
+        <li>열어 둔 프로젝트와 탭은 다음에 켤 때 다시 나오고, Claude와 나누던 대화도 이어집니다.</li>
+        <li>직접 편집하던 파일을 저장하지 않고 덱을 끄려 하면 저장할지 묻습니다.</li>
+        <li>덱에서 직접 편집하던 파일이 그사이 다른 곳에서 바뀌었으면, 저장할 때 덮어쓸지 물어봅니다.</li>
+        <li>설치본을 지워도 덱 설정은 남습니다.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>조심할 것</h3>
+      <ul class="plain">
+        <li><b>덱을 종료하면 안에서 일하던 Claude와 서버도 모두 꺼집니다.</b> 계속 일하게 두려면 '트레이로 숨기기'를 고르세요.</li>
+        <li>PC를 끄거나 로그오프할 때는 편집하던 파일을 저장할지 묻지 않습니다. 먼저 저장하세요.</li>
+        <li>Claude를 여럿 켜면 사용 한도가 그만큼 빨리 찹니다. 워커는 한 번에 6개까지입니다.</li>
+        <li>두 Claude에게 같은 파일을 동시에 맡기지 마세요. 서로 덮어쓸 수 있습니다.</li>
+        <li>화면을 나눈 배치는 다시 켜면 남아 있지 않습니다.</li>
+        <li>맥용은 M1 이후 Apple Silicon 맥에서만 열립니다. 새 버전은 알려 주기만 하므로 다운로드 페이지에서 직접 받아 바꿔야 합니다. 이 설명서의 단축키와 화면 설명은 Windows 기준입니다. 맥에서 파일 위치는 <kbd>Cmd</kbd>를 누른 채 클릭해 열고, 덱은 <kbd>Cmd</kbd>+<kbd>Q</kbd>로 끕니다.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">탭을 닫은 대화는 덱을 다시 켜도 나오지 않습니다. 이어 가려면 같은 프로젝트에서 '+ 세션'으로 Claude를 열고 <code>/resume</code>을 입력해 목록에서 고르세요.</p>
+
+  <h3 class="gap">설정 바꾸기</h3>
+  <p>오른쪽 위 '설정'에서 ✕ 버튼의 동작을 바꿀 수 있습니다. 그 밖의 것은 '설정 파일 열기'를 눌러 고칩니다. 저장하면 바로 적용됩니다. 이미 적힌 내용이 있으면 지우지 말고 해당 값만 바꾸세요.</p>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">바꿀 것</th><th scope="col">항목과 값</th></tr></thead>
+    <tbody>
+      <tr><td>밝은 화면</td><td><code>"theme": "light"</code><br>어둡게는 <code>"dark"</code>, PC 설정을 따르려면 <code>"system"</code></td></tr>
+      <tr><td>터미널 글자 크기</td><td><code>"terminal": { "fontSize": 16 }</code></td></tr>
+      <tr><td>알림 끄기</td><td><code>"notifications": { "desktop": false }</code></td></tr>
+      <tr><td>업데이트 자동 확인 끄기</td><td><code>"updates": { "autoCheck": false }</code><br>버튼을 눌러 직접 확인하는 것은 됩니다.</td></tr>
+      <tr><td>주소를 열 브라우저</td><td><code>"links": { "browser": "default" }</code><br>처음에는 Chrome으로 열립니다. <code>"default"</code>는 PC의 기본 브라우저입니다.</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:24px">직접 고치기 어렵다면 Claude에게 이렇게 부탁하세요. Windows 기준 위치입니다.</p>
+  <div class="copy"><pre>%APPDATA%\claude-deck\deck.config.json 파일에서 터미널 글자 크기(terminal.fontSize)를 16으로 바꿔줘. 다른 내용은 그대로 두고, 바꾸기 전에 먼저 보여줘.</pre><button type="button">복사</button></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">새 버전과 설치 방법은 <a href="https://github.com/jongmin8719/claude-deck-release/releases/latest" style="color:inherit">덱 다운로드 페이지</a>에 있습니다. Claude Deck 0.2.15 기준이며, 2026년 12월 25일에 고쳤습니다.</div></footer>
+
+<script>
+document.querySelectorAll('.copy button').forEach(function (b) {
+  b.setAttribute('aria-live', 'polite');
+  b.addEventListener('click', async function () {
+    var pre = b.parentNode.querySelector('pre'), ok = true;
+    try { await navigator.clipboard.writeText(pre.textContent); }
+    catch (e) {
+      getSelection().selectAllChildren(pre);
+      ok = document.execCommand('copy');
+    }
+    b.textContent = ok ? '복사됨' : 'Ctrl+C';
+    setTimeout(function () { b.textContent = '복사'; }, 2000);
+  });
+});
+</script>
+</body>
+</html>
